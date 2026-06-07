@@ -1,0 +1,234 @@
+package com.jalansafe.view;
+
+import com.jalansafe.model.Laporan;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
+public class LihatFrame extends javax.swing.JFrame {
+
+    public java.util.List<Laporan> currentList = new java.util.ArrayList<>();
+
+    public LihatFrame() {
+        initComponents();
+        initCustomLogic();
+    }
+
+    private void initCustomLogic() {
+        getContentPane().setBackground(KioskStyle.COLOR_BACKGROUND);
+
+        KioskStyle.styleButton(btnKembali, new java.awt.Color(200, 200, 200), KioskStyle.COLOR_TEXT_DARK, KioskStyle.FONT_BODY_LARGE);
+        KioskStyle.styleButton(btnRefresh, KioskStyle.COLOR_PRIMARY_BLUE, java.awt.Color.WHITE, KioskStyle.FONT_BODY_LARGE);
+
+        // Customize JTable styling at runtime
+        tblLaporan.setFont(new java.awt.Font("Inter", 0, 14));
+        tblLaporan.setRowHeight(35);
+        tblLaporan.setGridColor(new java.awt.Color(230, 230, 230));
+        tblLaporan.getTableHeader().setReorderingAllowed(false);
+
+        JTableHeader header = tblLaporan.getTableHeader();
+        header.setFont(KioskStyle.FONT_BODY_BOLD);
+        header.setBackground(KioskStyle.COLOR_PRIMARY_BLUE);
+        header.setForeground(java.awt.Color.WHITE);
+        header.setPreferredSize(new Dimension(100, 40));
+
+        tblLaporan.getColumnModel().getColumn(0).setPreferredWidth(50);
+        tblLaporan.getColumnModel().getColumn(1).setPreferredWidth(120);
+        tblLaporan.getColumnModel().getColumn(2).setPreferredWidth(180);
+        tblLaporan.getColumnModel().getColumn(3).setPreferredWidth(250);
+        tblLaporan.getColumnModel().getColumn(4).setPreferredWidth(100);
+
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tblLaporan.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tblLaporan.getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
+
+        tblLaporan.getColumnModel().getColumn(4).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                label.setHorizontalAlignment(JLabel.CENTER);
+                label.setFont(KioskStyle.FONT_BODY_BOLD);
+                
+                String status = (String) value;
+                if (status != null) {
+                    switch (status) {
+                        case "Selesai":
+                            label.setForeground(KioskStyle.COLOR_SUCCESS_GREEN);
+                            break;
+                        case "Diproses":
+                            label.setForeground(KioskStyle.COLOR_WARNING_YELLOW);
+                            break;
+                        default:
+                            label.setForeground(KioskStyle.COLOR_ACCENT_RED);
+                            break;
+                    }
+                }
+                return label;
+            }
+        });
+
+        scrollPane.setBorder(BorderFactory.createLineBorder(new java.awt.Color(200, 200, 200), 1, true));
+    }
+
+    public void setNikInfo(String nik) {
+        lblNikInfo.setText("Riwayat Laporan untuk NIK: " + nik);
+    }
+
+    public void setTabelData(ArrayList<Laporan> list) {
+        this.currentList = list;
+        DefaultTableModel model = (DefaultTableModel) tblLaporan.getModel();
+        model.setRowCount(0);
+        
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
+
+        for (Laporan lap : list) {
+            String formattedDate = (lap.getTanggal() != null) ? dateFormat.format(lap.getTanggal()) : "-";
+            model.addRow(new Object[]{
+                    lap.getId(),
+                    formattedDate,
+                    lap.getJalan(),
+                    lap.getDeskripsi(),
+                    lap.getStatus()
+            });
+        }
+
+        if (list.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Anda belum pernah mengirimkan laporan kerusakan.", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+    public void addKembaliListener(ActionListener listener) {
+        btnKembali.addActionListener(listener);
+    }
+
+    public void addRefreshListener(ActionListener listener) {
+        btnRefresh.addActionListener(listener);
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        headerPanel = new javax.swing.JPanel();
+        lblHeaderTitle = new javax.swing.JLabel();
+        lblHeaderSub = new javax.swing.JLabel();
+        lblNikInfo = new javax.swing.JLabel();
+        scrollPane = new javax.swing.JScrollPane();
+        tblLaporan = new javax.swing.JTable();
+        btnKembali = new javax.swing.JButton();
+        btnRefresh = new javax.swing.JButton();
+        lblFooter = new javax.swing.JLabel();
+        lblKioskId = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("JalanSafe - Riwayat Laporan");
+        setResizable(false);
+        getContentPane().setLayout(null);
+
+        headerPanel.setBackground(new java.awt.Color(13, 71, 161));
+        headerPanel.setLayout(null);
+
+        lblHeaderTitle.setFont(new java.awt.Font("Outfit", 1, 28)); // NOI18N
+        lblHeaderTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblHeaderTitle.setText("JalanSafe");
+        headerPanel.add(lblHeaderTitle);
+        lblHeaderTitle.setBounds(20, 10, 200, 30);
+
+        lblHeaderSub.setFont(new java.awt.Font("Inter", 1, 12)); // NOI18N
+        lblHeaderSub.setForeground(new java.awt.Color(144, 202, 249));
+        lblHeaderSub.setText("RIWAYAT PELAPORAN ANDA");
+        headerPanel.add(lblHeaderSub);
+        lblHeaderSub.setBounds(20, 40, 250, 20);
+
+        getContentPane().add(headerPanel);
+        headerPanel.setBounds(0, 0, 800, 70);
+
+        lblNikInfo.setFont(new java.awt.Font("Outfit", 1, 22)); // NOI18N
+        lblNikInfo.setForeground(new java.awt.Color(13, 71, 161));
+        lblNikInfo.setText("Riwayat Laporan untuk NIK: -");
+        getContentPane().add(lblNikInfo);
+        lblNikInfo.setBounds(40, 90, 720, 30);
+
+        tblLaporan.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Tanggal", "Lokasi Jalan", "Keterangan Kerusakan", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollPane.setViewportView(tblLaporan);
+
+        getContentPane().add(scrollPane);
+        scrollPane.setBounds(40, 130, 720, 330);
+
+        btnKembali.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        btnKembali.setText("KEMBALI KE MENU");
+        btnKembali.setBackground(new java.awt.Color(200, 200, 200));
+        getContentPane().add(btnKembali);
+        btnKembali.setBounds(50, 480, 330, 50);
+
+        btnRefresh.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        btnRefresh.setText("REFRESH DATA");
+        btnRefresh.setBackground(new java.awt.Color(13, 71, 161));
+        btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
+        getContentPane().add(btnRefresh);
+        btnRefresh.setBounds(420, 480, 330, 50);
+
+        lblFooter.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        lblFooter.setForeground(new java.awt.Color(117, 117, 117));
+        lblFooter.setText("© 2026 JalanSafe Kiosk. Layanan Mandiri Warga.");
+        getContentPane().add(lblFooter);
+        lblFooter.setBounds(20, 540, 400, 20);
+
+        lblKioskId.setFont(new java.awt.Font("Inter", 1, 12)); // NOI18N
+        lblKioskId.setForeground(new java.awt.Color(13, 71, 161));
+        lblKioskId.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblKioskId.setText("KIOSK-ID: JLS-01");
+        getContentPane().add(lblKioskId);
+        lblKioskId.setBounds(640, 540, 140, 20);
+
+        setSize(new java.awt.Dimension(816, 619));
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnKembali;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JPanel headerPanel;
+    private javax.swing.JLabel lblHeaderSub;
+    private javax.swing.JLabel lblHeaderTitle;
+    private javax.swing.JLabel lblNikInfo;
+    private javax.swing.JScrollPane scrollPane;
+    private javax.swing.JTable tblLaporan;
+    private javax.swing.JLabel lblFooter;
+    private javax.swing.JLabel lblKioskId;
+    // End of variables declaration//GEN-END:variables
+}

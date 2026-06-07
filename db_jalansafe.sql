@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS db_jalansafe;
+USE db_jalansafe;
+
+CREATE TABLE IF NOT EXISTS warga (
+    nik VARCHAR(20) PRIMARY KEY,
+    total_poin INT DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS laporan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nik VARCHAR(20),
+    jalan VARCHAR(255),
+    deskripsi TEXT,
+    status VARCHAR(50) DEFAULT 'Menunggu',
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (nik) REFERENCES warga(nik) ON DELETE CASCADE
+);
