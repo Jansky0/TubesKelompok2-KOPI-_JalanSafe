@@ -29,7 +29,7 @@
     <Container class="javax.swing.JPanel" name="headerPanel">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -47,7 +47,7 @@
               <Font name="Outfit" style="1" size="28"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+              <Color blue="255" green="255" red="255" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="JalanSafe"/>
           </Properties>
@@ -63,7 +63,7 @@
               <Font name="Inter" style="1" size="12"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="f9" green="ca" red="90" type="rgb"/>
+              <Color blue="249" green="202" red="144" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="RIWAYAT PELAPORAN ANDA"/>
           </Properties>
@@ -81,7 +81,7 @@
           <Font name="Outfit" style="1" size="22"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Riwayat Laporan untuk NIK: -"/>
       </Properties>
@@ -121,7 +121,7 @@
         </Property>
         <Property name="text" type="java.lang.String" value="KEMBALI KE MENU"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="c8" green="c8" red="c8" type="rgb"/>
+          <Color blue="200" green="200" red="200" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -137,10 +137,10 @@
         </Property>
         <Property name="text" type="java.lang.String" value="REFRESH DATA"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+          <Color blue="255" green="255" red="255" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -155,7 +155,7 @@
           <Font name="Inter" style="0" size="12"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="75" green="75" red="75" type="rgb"/>
+          <Color blue="117" green="117" red="117" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="&#xa9; 2026 JalanSafe Kiosk. Layanan Mandiri Warga."/>
       </Properties>
@@ -171,7 +171,7 @@
           <Font name="Inter" style="1" size="12"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
         <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="KIOSK-ID: JLS-01"/>

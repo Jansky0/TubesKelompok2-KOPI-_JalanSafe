@@ -52,8 +52,14 @@ public class MasukinNikFrame extends javax.swing.JFrame {
 
     private void appendNumber(String num) {
         lblError.setText(" ");
+        com.jalansafe.MainApp.log("appendNumber called: num=" + num + ", current_len=" + txtNik.getText().length());
         if (txtNik.getText().length() < 16) {
             txtNik.setText(txtNik.getText() + num);
+            com.jalansafe.MainApp.log("appendNumber set text: new_len=" + txtNik.getText().length());
+            if (txtNik.getText().length() == 16) {
+                com.jalansafe.MainApp.log("appendNumber: length reached 16, calling btnMasuk.doClick()");
+                btnMasuk.doClick();
+            }
         }
     }
 

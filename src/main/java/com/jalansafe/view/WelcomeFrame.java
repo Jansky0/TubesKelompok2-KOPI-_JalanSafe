@@ -26,6 +26,11 @@ public class WelcomeFrame extends javax.swing.JFrame {
         lblTouchIcon.addMouseListener(adapter);
     }
 
+    public void addAdminAccessListener(java.awt.event.MouseAdapter adapter) {
+        lblKioskId.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblKioskId.addMouseListener(adapter);
+    }
+
     public void stopBlinking() {
         if (blinkTimer != null) {
             blinkTimer.stop();

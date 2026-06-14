@@ -29,7 +29,7 @@
     <Container class="javax.swing.JPanel" name="headerPanel">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -47,7 +47,7 @@
               <Font name="Outfit" style="1" size="28"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+              <Color blue="255" green="255" red="255" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="JalanSafe"/>
           </Properties>
@@ -63,7 +63,7 @@
               <Font name="Inter" style="1" size="12"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="f9" green="ca" red="90" type="rgb"/>
+              <Color blue="249" green="202" red="144" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="VERIFIKASI WARGA"/>
           </Properties>
@@ -81,7 +81,7 @@
           <Font name="Inter" style="1" size="18"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="21" green="21" red="21" type="rgb"/>
+          <Color blue="33" green="33" red="33" type="rgb"/>
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Masukkan Nomor Induk Kependudukan (NIK) Anda:"/>
@@ -100,7 +100,7 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+          <Color blue="255" green="255" red="255" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -115,7 +115,7 @@
           <Font name="Inter" style="0" size="14"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="2f" green="2f" red="d3" type="rgb"/>
+          <Color blue="47" green="47" red="211" type="rgb"/>
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value=" "/>
@@ -250,10 +250,10 @@
         </Property>
         <Property name="text" type="java.lang.String" value="C"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="2f" green="2f" red="d3" type="rgb"/>
+          <Color blue="47" green="47" red="211" type="rgb"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+          <Color blue="255" green="255" red="255" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -282,10 +282,10 @@
         </Property>
         <Property name="text" type="java.lang.String" value="&#x2190;"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="75" green="75" red="75" type="rgb"/>
+          <Color blue="117" green="117" red="117" type="rgb"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+          <Color blue="255" green="255" red="255" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -301,7 +301,7 @@
         </Property>
         <Property name="text" type="java.lang.String" value="KEMBALI KE BERANDA"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="c8" green="c8" red="c8" type="rgb"/>
+          <Color blue="200" green="200" red="200" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -317,10 +317,10 @@
         </Property>
         <Property name="text" type="java.lang.String" value="MASUK / LANJUT"/>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="d2" green="76" red="19" type="rgb"/>
+          <Color blue="210" green="118" red="25" type="rgb"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+          <Color blue="255" green="255" red="255" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -335,7 +335,7 @@
           <Font name="Inter" style="0" size="12"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="75" green="75" red="75" type="rgb"/>
+          <Color blue="117" green="117" red="117" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="&#xa9; 2026 JalanSafe Kiosk. Layanan Mandiri Warga."/>
       </Properties>
@@ -351,7 +351,7 @@
           <Font name="Inter" style="1" size="12"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="a1" green="47" red="0d" type="rgb"/>
+          <Color blue="161" green="71" red="13" type="rgb"/>
         </Property>
         <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="KIOSK-ID: JLS-01"/>

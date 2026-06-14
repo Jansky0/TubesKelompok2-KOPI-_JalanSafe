@@ -41,84 +41,128 @@ public class JalanSafeController {
     // --- NAVIGATION METHODS ---
 
     public void showWelcome() {
-        closeAllFrames();
-        welcomeFrame = new WelcomeFrame();
-        welcomeFrame.addStartListener(new WelcomeStartListener());
-        welcomeFrame.setVisible(true);
+        WelcomeFrame newFrame = new WelcomeFrame();
+        newFrame.addStartListener(new WelcomeStartListener());
+        newFrame.addAdminAccessListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                closeAllFramesExcept(null);
+                AdminController adminController = new AdminController(() -> {
+                    showWelcome();
+                });
+                adminController.start();
+            }
+        });
+        newFrame.setVisible(true);
+        closeAllFramesExcept(newFrame);
+        welcomeFrame = newFrame;
     }
 
     public void showLogin() {
-        closeAllFrames();
-        loginFrame = new MasukinNikFrame();
-        loginFrame.addMasukListener(new LoginMasukListener());
-        loginFrame.addBatalListener(new LoginBatalListener());
-        loginFrame.setVisible(true);
+        MasukinNikFrame newFrame = new MasukinNikFrame();
+        newFrame.addMasukListener(new LoginMasukListener());
+        newFrame.addBatalListener(new LoginBatalListener());
+        newFrame.setVisible(true);
+        closeAllFramesExcept(newFrame);
+        loginFrame = newFrame;
     }
 
     public void showMenu() {
-        closeAllFrames();
-        menuFrame = new MenuFrame();
-        
-        // Refresh citizen points from DB
-        activeWarga = wargaModel.getOrCreateWarga(activeWarga.getNik());
-        menuFrame.setWargaInfo(activeWarga.getNik(), activeWarga.getTotalPoin());
-        
-        menuFrame.addLaporanListener(new MenuLaporanListener());
-        menuFrame.addLihatListener(new MenuLihatListener());
-        menuFrame.addBazaarListener(new MenuBazaarListener());
-        menuFrame.addKeluarListener(new MenuKeluarListener());
-        menuFrame.setVisible(true);
+        com.jalansafe.MainApp.log("showMenu() called");
+        try {
+            MenuFrame newFrame = new MenuFrame();
+            com.jalansafe.MainApp.log("showMenu: MenuFrame instantiated");
+            
+            // Refresh citizen points from DB
+            activeWarga = wargaModel.getOrCreateWarga(activeWarga.getNik());
+            com.jalansafe.MainApp.log("showMenu: warga refreshed: points=" + activeWarga.getTotalPoin());
+            newFrame.setWargaInfo(activeWarga.getNik(), activeWarga.getTotalPoin());
+            
+            newFrame.addLaporanListener(new MenuLaporanListener());
+            newFrame.addLihatListener(new MenuLihatListener());
+            newFrame.addBazaarListener(new MenuBazaarListener());
+            newFrame.addKeluarListener(new MenuKeluarListener());
+            newFrame.setVisible(true);
+            com.jalansafe.MainApp.log("showMenu: MenuFrame setVisible(true)");
+            closeAllFramesExcept(newFrame);
+            menuFrame = newFrame;
+        } catch (Throwable t) {
+            com.jalansafe.MainApp.log("showMenu: Exception/Error caught: " + t.getMessage());
+            java.io.StringWriter sw = new java.io.StringWriter();
+            t.printStackTrace(new java.io.PrintWriter(sw));
+            com.jalansafe.MainApp.log(sw.toString());
+            throw t;
+        }
     }
 
     public void showLaporan() {
-        closeAllFrames();
-        laporanFrame = new LaporanFrame();
-        laporanFrame.setNikInfo(activeWarga.getNik());
-        laporanFrame.addKirimListener(new LaporanKirimListener());
-        laporanFrame.addKembaliListener(new LaporanKembaliListener());
-        laporanFrame.setVisible(true);
+        LaporanFrame newFrame = new LaporanFrame();
+        newFrame.setNikInfo(activeWarga.getNik());
+        newFrame.addKirimListener(new LaporanKirimListener());
+        newFrame.addKembaliListener(new LaporanKembaliListener());
+        newFrame.setVisible(true);
+        closeAllFramesExcept(newFrame);
+        laporanFrame = newFrame;
     }
 
     public void showLihat() {
-        closeAllFrames();
-        lihatFrame = new LihatFrame();
-        lihatFrame.setNikInfo(activeWarga.getNik());
+        LihatFrame newFrame = new LihatFrame();
+        newFrame.setNikInfo(activeWarga.getNik());
         
         // Load table data
         ArrayList<Laporan> data = laporanModel.ambilSemuaByNik(activeWarga.getNik());
-        lihatFrame.setTabelData(data);
+        newFrame.setTabelData(data);
         
-        lihatFrame.addRefreshListener(new LihatRefreshListener());
-        lihatFrame.addKembaliListener(new LihatKembaliListener());
-        lihatFrame.setVisible(true);
+        newFrame.addRefreshListener(new LihatRefreshListener());
+        newFrame.addKembaliListener(new LihatKembaliListener());
+        newFrame.setVisible(true);
+        closeAllFramesExcept(newFrame);
+        lihatFrame = newFrame;
     }
 
     public void showBazaar() {
-        closeAllFrames();
-        bazaarFrame = new BazaarFrame();
+        BazaarFrame newFrame = new BazaarFrame();
         
         // Refresh points
         activeWarga = wargaModel.getOrCreateWarga(activeWarga.getNik());
-        bazaarFrame.setWargaInfo(activeWarga.getNik(), activeWarga.getTotalPoin());
+        newFrame.setWargaInfo(activeWarga.getNik(), activeWarga.getTotalPoin());
         
-        bazaarFrame.addRedeemItem1Listener(new BazaarRedeemListener("Voucher Pulsa Rp 10.000", 10));
-        bazaarFrame.addRedeemItem2Listener(new BazaarRedeemListener("Voucher Belanja Rp 25.000", 25));
-        bazaarFrame.addRedeemItem3Listener(new BazaarRedeemListener("Tumbler Eksklusif JalanSafe", 50));
-        bazaarFrame.addRedeemItem4Listener(new BazaarRedeemListener("Kaos Premium JalanSafe", 100));
-        bazaarFrame.addKembaliListener(new BazaarKembaliListener());
-        bazaarFrame.setVisible(true);
+        newFrame.addRedeemItem1Listener(new BazaarRedeemListener("Voucher Pulsa Rp 10.000", 10));
+        newFrame.addRedeemItem2Listener(new BazaarRedeemListener("Voucher Belanja Rp 25.000", 25));
+        newFrame.addRedeemItem3Listener(new BazaarRedeemListener("Tumbler Eksklusif JalanSafe", 50));
+        newFrame.addRedeemItem4Listener(new BazaarRedeemListener("Kaos Premium JalanSafe", 100));
+        newFrame.addKembaliListener(new BazaarKembaliListener());
+        newFrame.setVisible(true);
+        closeAllFramesExcept(newFrame);
+        bazaarFrame = newFrame;
     }
 
-    private void closeAllFrames() {
-        if (welcomeFrame != null) {
+    private void closeAllFramesExcept(javax.swing.JFrame keepFrame) {
+        if (welcomeFrame != null && welcomeFrame != keepFrame) {
             welcomeFrame.stopBlinking();
             welcomeFrame.dispose();
+            welcomeFrame = null;
         }
-        if (loginFrame != null) loginFrame.dispose();
-        if (menuFrame != null) menuFrame.dispose();
-        if (laporanFrame != null) laporanFrame.dispose();
-        if (lihatFrame != null) lihatFrame.dispose();
-        if (bazaarFrame != null) bazaarFrame.dispose();
+        if (loginFrame != null && loginFrame != keepFrame) {
+            loginFrame.dispose();
+            loginFrame = null;
+        }
+        if (menuFrame != null && menuFrame != keepFrame) {
+            menuFrame.dispose();
+            menuFrame = null;
+        }
+        if (laporanFrame != null && laporanFrame != keepFrame) {
+            laporanFrame.dispose();
+            laporanFrame = null;
+        }
+        if (lihatFrame != null && lihatFrame != keepFrame) {
+            lihatFrame.dispose();
+            lihatFrame = null;
+        }
+        if (bazaarFrame != null && bazaarFrame != keepFrame) {
+            bazaarFrame.dispose();
+            bazaarFrame = null;
+        }
     }
 
     // --- INNER LISTENERS ---
@@ -136,19 +180,26 @@ public class JalanSafeController {
         @Override
         public void actionPerformed(ActionEvent e) {
             String nik = loginFrame.getNik();
+            com.jalansafe.MainApp.log("LoginMasukListener.actionPerformed: nik=" + nik + ", len=" + (nik == null ? 0 : nik.length()));
             if (nik.isEmpty()) {
                 loginFrame.setErrorText("Silakan masukkan NIK Anda terlebih dahulu!");
                 return;
             }
-            if (nik.length() < 4) {
-                loginFrame.setErrorText("NIK terlalu pendek! Minimal 4 digit.");
+            if (nik.length() != 16) {
+                loginFrame.setErrorText("NIK harus terdiri dari 16 digit!");
                 return;
             }
 
             try {
+                com.jalansafe.MainApp.log("LoginMasukListener: calling wargaModel.getOrCreateWarga(" + nik + ")");
                 activeWarga = wargaModel.getOrCreateWarga(nik);
+                com.jalansafe.MainApp.log("LoginMasukListener: warga retrieved successfully: nik=" + activeWarga.getNik() + ", points=" + activeWarga.getTotalPoin());
                 showMenu();
             } catch (Exception ex) {
+                com.jalansafe.MainApp.log("LoginMasukListener: exception caught: " + ex.getMessage());
+                java.io.StringWriter sw = new java.io.StringWriter();
+                ex.printStackTrace(new java.io.PrintWriter(sw));
+                com.jalansafe.MainApp.log(sw.toString());
                 JOptionPane.showMessageDialog(loginFrame, 
                         ex.getMessage(), 
                         "Koneksi Database Gagal", 
